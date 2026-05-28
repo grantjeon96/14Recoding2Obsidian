@@ -6,10 +6,16 @@ echo   Rec2Obsidian 로컬 서버를 구동합니다.
 echo ==========================================
 echo.
 echo 1. 패키지 설치 상태를 확인하고 종속성을 다운로드합니다...
-call npm run install:all
+call npm.cmd install
+call npm.cmd install --prefix backend
+call npm.cmd install --prefix frontend
 
 echo.
-echo 2. 동일 와이파이(Local Network) 모바일 접속용 IP 주소를 확인합니다...
+echo 2. 프론트엔드 정적 리소스를 빌드합니다...
+call npm.cmd run build --prefix frontend
+
+echo.
+echo 3. 동일 와이파이(Local Network) 모바일 접속용 IP 주소를 확인합니다...
 set LOCAL_IP=localhost
 for /f "tokens=4 delims= " %%i in ('route print ^| find " 0.0.0.0 "') do set LOCAL_IP=%%i
 if "%LOCAL_IP%"=="localhost" (
@@ -31,6 +37,6 @@ echo     반드시 "동일한 Wi-Fi(공유기)"에 연결되어 있어야 합니
 echo ------------------------------------------------------------
 echo.
 
-echo 3. 빌드 및 애플리케이션을 기동합니다...
-npm run start
+echo 4. 백엔드 API 서버를 시작합니다...
+call npm.cmd run start --prefix backend
 pause
